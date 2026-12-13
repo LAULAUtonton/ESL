@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>The Library · English Learning Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#193755;--muted:#55718d;--line:#c8d9eb;--paper:#f9fcff;--blue:#287ca7;--lav:#806ac4;--green:#288a69;--gold:#a86235}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:#eaf3ff}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 12% 9%,rgba(159,178,236,.24),transparent 30rem),radial-gradient(circle at 92% 78%,rgba(111,213,190,.18),transparent 29rem),linear-gradient(145deg,#eaf3ff,#f7fbff 52%,#e6f4f3)}
+    a{color:inherit}
+    .shell{width:min(1120px,100%);margin:auto;padding:clamp(18px,4vw,40px) clamp(16px,4vw,38px) 36px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font:700 13px Orbitron,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+    .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+    .nav a{min-height:42px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);text-decoration:none;font-size:12px;font-weight:800}
+    .nav a:hover,.nav a:focus-visible{border-color:#7898bc;outline:3px solid rgba(68,139,189,.16)}
+    .hero{padding:clamp(48px,9vw,100px) 0 42px;text-align:center}
+    .kicker{color:#597c9f;font:700 11px Orbitron,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+    h1{margin:13px 0 14px;font:700 clamp(42px,8vw,82px)/.98 Orbitron,sans-serif;letter-spacing:-.055em}
+    .hero p{max-width:670px;margin:0 auto;color:#496783;font-size:clamp(15px,2vw,18px);line-height:1.7}
+    .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .shelf{min-height:280px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:24px;background:rgba(249,252,255,.9);box-shadow:0 16px 40px rgba(48,84,120,.09);display:flex;flex-direction:column;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .shelf:hover,.shelf:focus-visible{transform:translateY(-4px);border-color:#9bb8d1;box-shadow:0 22px 48px rgba(48,84,120,.15);outline:none}
+    .shelf-label{font:700 10px Orbitron,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#66829c}
+    .symbol{display:grid;place-items:center;width:54px;height:54px;margin:26px 0 18px;border-radius:17px;background:#e6edf9;color:var(--lav);font-size:25px}
+    .listening .symbol{background:#e4f5f2;color:var(--green)}
+    .vocabulary .symbol{background:#fff0e4;color:var(--gold)}
+    h2{margin:0 0 10px;font:700 clamp(23px,3vw,30px)/1.1 Orbitron,sans-serif}
+    .shelf p{margin:0;color:#526e89;font-size:14px;line-height:1.6}
+    .count{margin-top:13px;color:#597b9b;font-size:12px;font-weight:800}
+    .open{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px;color:#254766;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .arrow{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f0fa;font-size:19px}
+    .shelf:focus-visible .arrow,.shelf:hover .arrow{background:#dce9f7}
+    .note{margin:26px auto 0;max-width:780px;padding:16px 18px;border-left:3px solid #9ab4d1;border-radius:0 12px 12px 0;background:rgba(255,255,255,.54);color:#516c86;font-size:13px;line-height:1.6}
+    footer{padding-top:38px;text-align:center;color:#6b849d;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:760px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:64px}}
+    @media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.catalog{grid-template-columns:1fr}.shelf{min-height:238px}.hero{padding:52px 0 30px}.nav a{flex:1;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <link rel="stylesheet" href="./console-theme.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">English Learning Console</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./index.html">← Console</a>
+        <a href="./the-pit.html">The Pit</a>
+      </nav>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="kicker">Read · listen · discover</div>
+      <h1 id="page-title">The Library</h1>
+      <p>A quiet corner for English practice. Choose a shelf to open reading texts, listening activities, or the vocabulary collection.</p>
+    </section>
+    <section class="catalog" aria-label="Library collections">
+      <a class="shelf reading" href="./stations/reading.html">
+        <span class="shelf-label">Shelf 01 · Stories</span>
+        <span class="symbol" aria-hidden="true">▤</span>
+        <h2>Reading Room</h2>
+        <p>Read short texts and manga stories, then check understanding and explore useful words.</p>
+        <span class="count">24 reading texts</span>
+        <span class="open"><span>Open reading</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="shelf listening" href="./stations/listening.html">
+        <span class="shelf-label">Shelf 02 · Audio</span>
+        <span class="symbol" aria-hidden="true">♫</span>
+        <h2>Listening Lounge</h2>
+        <p>Listen to English recordings and practise comprehension, dictation, and note-taking.</p>
+        <span class="count">16 listening activities</span>
+        <span class="open"><span>Open listening</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="shelf vocabulary" href="./stations/vocabulary.html">
+        <span class="shelf-label">Shelf 03 · Words</span>
+        <span class="symbol" aria-hidden="true">Aa</span>
+        <h2>Word Collection</h2>
+        <p>Explore unit vocabulary with flashcards, matching, quizzes, memory, and sentence games.</p>
+        <span class="count">336 words · 8 units</span>
+        <span class="open"><span>Open vocabulary</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </section>
+    <p class="note">Your learning activities are also available from <a href="./the-pit.html">The Pit</a>, where you can practise other English skills and view your progress.</p>
+    <footer>One console · Four learning zones</footer>
+  </main>
+</body>
+</html>

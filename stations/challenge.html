@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
 <title>Challenge Station - THE PIT</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .karaoke-input{width:100%;max-width:500px;padding:14px;border:2px solid rgba(239,68,68,.3);border-radius:12px;font-size:16px;background:rgba(255,255,255,.05);color:#fff;font-family:inherit;margin-bottom:12px}
 .karaoke-input:focus{border-color:var(--accent);outline:none}
 .karaoke-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.karaoke-song-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 14px;max-width:680px;text-align:left}
+.karaoke-song-picker label{font-size:12px;font-weight:800;color:#4e6b86}
+.karaoke-song-picker select{flex:1 1 240px;min-width:0}
+.video-practice-note{padding:14px;border:1px solid #afc6de;border-radius:12px;background:#f9fcff;color:#193755;font-size:13px;line-height:1.55;text-align:left}
 .mic-btn{padding:12px 20px;border:none;background:#dc2626;color:#fff;border-radius:12px;font-weight:700;cursor:pointer;transition:all .2s}
 .mic-btn.recording{animation:pulse 1s infinite}
 .tube-btn{padding:12px 20px;border:none;background:#ff0000;color:#fff;border-radius:12px;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:.5px}
@@ -177,6 +181,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 </style>
+  <link rel="stylesheet" href="./device-fit.css">
+  <link rel="stylesheet" href="../console-theme.css">
 </head>
 <body>
 <div class="container">
@@ -220,27 +226,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="main-panel">
   <!-- KARAOKE -->
   <div id="karaoke-mode" class="mode-content">
-    <div class="howto"><strong>Karaoke:</strong> Lyrics appear line by line. Click LISTEN to hear the line, then type or speak it. Score points for matching the lyrics!</div>
+    <div class="howto"><strong>Karaoke:</strong> Choose a track and press PLAY SONG to hear the real recording. Scored lyric rounds let you sing or type one line at a time; the microphone checks the words it recognises, not your accent.</div>
     <div class="karaoke-area">
+      <div class="karaoke-song-picker">
+        <label for="karaokeSongSelect">Choose a song</label>
+        <select id="karaokeSongSelect" data-testid="karaoke-song-select" aria-label="Choose a karaoke song"></select>
+        <button type="button" class="back-btn" id="loadKaraokeSong" data-testid="load-karaoke-song" onclick="setupKaraoke()">LOAD SONG</button>
+      </div>
       <div class="lyrics-box">
-        <div class="lyrics-prev" id="lyricsPrev" data-testid="lyrics-prev"></div>
-        <div class="lyrics-current" id="lyricsCurrent" data-testid="lyrics-current">Press START to begin!</div>
+        <div class="lyrics-prev" id="lyricsPrev" data-testid="lyrics-prev" aria-live="polite"></div>
+        <div class="lyrics-current" id="lyricsCurrent" data-testid="lyrics-current" aria-live="polite">Press START to begin!</div>
         <div class="lyrics-next" id="lyricsNext" data-testid="lyrics-next"></div>
         <div class="lyrics-progress"><div class="lyrics-progress-fill" id="lyricsProgress" data-testid="lyrics-progress"></div></div>
       </div>
       <div class="karaoke-btns">
-        <button data-testid="karaoke-listen-btn" onclick="listenKaraoke()">LISTEN</button>
+        <button id="karaokeHearLine" data-testid="karaoke-listen-btn" onclick="listenKaraoke()">HEAR TARGET LINE</button>
         <button class="mic-btn" id="karaokeMic" data-testid="karaoke-mic-btn" onclick="micKaraoke()">MIC</button>
-        <button class="tube-btn" id="tubeItBtn" data-testid="karaoke-tube-btn" onclick="tubeIt()" style="display:none">▶ TUBE IT!!</button>
+        <button class="tube-btn" id="tubeItBtn" data-testid="karaoke-tube-btn" onclick="tubeIt()">▶ PLAY SONG</button>
       </div>
-      <input class="karaoke-input" id="karaokeInput" data-testid="karaoke-input" placeholder="Type or speak the lyrics..." onkeydown="if(event.key==='Enter')submitKaraoke()">
-      <div style="margin-bottom:12px"><button data-testid="karaoke-submit-btn" onclick="submitKaraoke()">SUBMIT LINE</button></div>
-      <div class="fb info" id="karaokeFb" data-testid="karaoke-feedback">Choose a song and press START!</div>
+      <div id="karaokeScoredControls">
+        <input class="karaoke-input" id="karaokeInput" data-testid="karaoke-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sing with the track or type the line..." onkeydown="if(event.key==='Enter')submitKaraoke()">
+        <div style="margin-bottom:12px"><button id="karaokeSubmit" data-testid="karaoke-submit-btn" onclick="submitKaraoke()">SUBMIT LINE</button></div>
+      </div>
+      <div class="video-practice-note" id="karaokeVideoNote" style="display:none">This current song opens as a real music video. Sing along and use its captions if available. The app does not score this track because it has no licensed lyric transcript.</div>
+      <div class="fb info" id="karaokeFb" data-testid="karaoke-feedback" aria-live="polite">Choose a song and press START!</div>
       <div class="yt-inline" id="ytInline">
         <div class="yt-ratio">
           <iframe id="ytFrame" title="Song video" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen></iframe>
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <button class="yt-hide-btn" onclick="closeYouTube()">▲ HIDE VIDEO</button>
       </div>

@@ -1,0 +1,159 @@
+/* Shared visual language for the four-zone English Learning Console. */
+:root {
+  color-scheme: light;
+  --console-bg: #DDEBFA;
+  --console-top: #CBDDF3;
+  --console-paper: #F9FCFF;
+  --console-ink: #193755;
+  --console-muted: #4E6B86;
+  --console-line: #AFC6DE;
+  --console-accent: var(--station-accent, var(--pit-accent, #5C83C5));
+}
+
+html {
+  min-width: 320px;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: var(--console-ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+select,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+:is(.login-box,.main-panel,.panel,.exercise-card,.mode-panel,.content-panel,.game-panel,.modal-content,.modal-box,.station-card,.lb-panel,.share-section,.topic-card,.vocab-console,.activity-picker-shell,.pit-hero-card,.pit-mini-card,.skills-overview) {
+  border-radius: 20px;
+}
+
+:is(.login-box,.main-panel,.panel,.exercise-card,.mode-panel,.content-panel,.game-panel,.modal-content,.modal-box,.station-card,.lb-panel,.share-section,.topic-card,.vocab-console,.activity-picker-shell,.pit-hero-card,.pit-mini-card,.skills-overview) {
+  border-color: var(--console-line);
+  box-shadow: 0 12px 28px rgba(62, 100, 140, .12);
+}
+
+:is(.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a) {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-weight: 800;
+  border-radius: 12px;
+}
+
+:is(a,button,input,select,textarea,[role="button"]):focus-visible {
+  outline: 3px solid var(--console-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  :is(button,.btn,.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a) {
+    min-height: 44px;
+  }
+
+  :is(input,select,textarea) {
+    font-size: 16px;
+  }
+}
+
+/* Escape Room surface and Trivial wrappers use the same light console shell. */
+.scape-room-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: linear-gradient(145deg, #DDEBFA, #F7FBFF 55%, #E6F4F3) !important;
+  color: var(--console-ink) !important;
+}
+.scape-room-page h1,
+.scape-room-page h2,
+.scape-room-page h3 { color: var(--console-ink); }
+.scape-room-page .card {
+  border: 2px solid var(--console-line);
+  border-radius: 20px;
+  background: var(--console-paper);
+  color: var(--console-ink);
+  box-shadow: 0 12px 28px rgba(62, 100, 140, .12);
+}
+.scape-room-page .small { color: var(--console-muted); }
+.scape-room-page .badge {
+  background: #E8F0FA;
+  color: var(--console-ink);
+  border: 1px solid var(--console-line);
+}
+.scape-room-page input[type="text"] {
+  min-height: 48px;
+  border: 2px solid var(--console-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--console-ink);
+}
+.scape-room-page button,
+.scape-room-page .back-btn {
+  min-height: 44px;
+  border: 2px solid #5D7DA4;
+  border-radius: 12px;
+  background: #5D7DA4;
+  color: #fff;
+  font: 800 14px/1.2 Inter, "Segoe UI", system-ui, sans-serif;
+}
+.scape-room-page .envelope-choice {
+  border-color: #9B8BD2;
+  border-radius: 16px;
+  background: #F1EDFF;
+  color: var(--console-ink);
+  box-shadow: 0 5px 16px rgba(87, 67, 151, .12);
+}
+.scape-room-page .envelope-choice:hover { background: #E5DFFF; }
+.trivial-frame-page {
+  color: var(--console-ink);
+  background: linear-gradient(145deg, #DDEBFA, #F7FBFF 55%, #E6F4F3) !important;
+}
+.trivial-frame-page .top {
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: rgba(249, 252, 255, .96);
+  border-bottom: 1px solid var(--console-line);
+  color: var(--console-ink);
+  box-shadow: 0 8px 24px rgba(73, 108, 145, .10);
+}
+.trivial-frame-page .btn,
+.trivial-frame-page .fallback a {
+  border: 2px solid var(--console-line);
+  border-radius: 12px;
+  background: var(--console-paper);
+  color: var(--console-ink);
+  box-shadow: 0 5px 16px rgba(73, 108, 145, .10);
+}
+.trivial-frame-page .btn.back-zone { background: #806AC4; border-color: #806AC4; color: #fff; }
+.trivial-frame-page .btn.main { background: #3F9AB7; border-color: #3F9AB7; color: #fff; }
+
+@media (max-width: 600px) {
+  .scape-room-page .container { padding: 0; }
+  .scape-room-page .envelope-row { flex-direction: column; gap: 10px; }
+  .scape-room-page .envelope-choice { width: 100%; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

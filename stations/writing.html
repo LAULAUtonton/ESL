@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
 <title>Writing Station - THE PIT</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -446,6 +446,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 </style>
+  <link rel="stylesheet" href="./device-fit.css">
+  <link rel="stylesheet" href="../console-theme.css">
 </head>
 <body>
 
@@ -455,7 +457,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="login-box">
       <h2>WRITING STATION</h2>
       <p>Enter your name to begin:</p>
-      <input type="text" id="nameInput" placeholder="Your name">
+      <input type="text" id="nameInput" maxlength="40" autocomplete="nickname" placeholder="Your name">
       <button onclick="startApp()">START WRITING</button>
     </div>
   </div>
@@ -816,7 +818,7 @@ const MODES = {
 };
 
 // STATE
-let studentName = localStorage.getItem("pitStudent") || "";
+let studentName = PIT_SCORE.storage.get("pitStudent") || "";
 let currentMode = "quick";
 let currentUnit = "all";
 let taskIndex = 0;
@@ -867,12 +869,12 @@ function initModeTabs() {
 function startApp() {
   const nameInput = document.getElementById("nameInput");
   if (!studentName && nameInput) {
-    studentName = nameInput.value.trim();
+    studentName = PIT_SCORE.cleanName(nameInput.value);
     if (!studentName) {
       alert("Please enter your name");
       return;
     }
-    localStorage.setItem("pitStudent", studentName);
+    PIT_SCORE.storage.set("pitStudent", studentName);
   }
   
   loginScreen.classList.remove("active");
@@ -1131,8 +1133,8 @@ function saveProgress() {
     score,
     time: seconds
   };
-  localStorage.setItem("writingProgress", JSON.stringify(data));
-  alert("Progress saved!");
+  const saved = PIT_SCORE.storage.set("writingProgress", JSON.stringify(data));
+  alert(saved ? "Progress saved!" : "Browser storage is blocked. This progress will not be available after leaving this page.");
 }
 
 // START

@@ -1,0 +1,280 @@
+/* Shared small-screen, touch and keyboard usability for THE PIT stations. */
+html {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #6f55c9;
+  outline-offset: 3px;
+}
+
+.touch-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-controls:not(.touch-controls-side) {
+  display: none;
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+}
+
+.touch-controls:not(.touch-controls-side) .touch-key:nth-child(1) { grid-column: 2; grid-row: 1; }
+.touch-controls:not(.touch-controls-side) .touch-key:nth-child(2) { grid-column: 1; grid-row: 2; }
+.touch-controls:not(.touch-controls-side) .touch-key:nth-child(3) { grid-column: 2; grid-row: 2; }
+.touch-controls:not(.touch-controls-side) .touch-key:nth-child(4) { grid-column: 3; grid-row: 2; }
+
+.touch-key {
+  min-width: 60px;
+  min-height: 56px;
+  border: 2px solid #8da7c3;
+  border-radius: 16px;
+  background: #f9fcff;
+  color: #193755;
+  box-shadow: 0 4px 0 #afc6de;
+  font: 900 20px/1 system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-key.pressed,
+.touch-key:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #afc6de;
+  background: #e8e1ff;
+}
+
+.touch-key.touch-action {
+  min-width: 112px;
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+
+.station-shortcuts { display: none; }
+
+.skills-overview {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 0 0 24px;
+  padding: 18px;
+  border: 1px solid #afc6de;
+  border-radius: 20px;
+  background: #f9fcff;
+  color: #193755;
+  box-shadow: 0 14px 32px rgba(65, 99, 138, .10);
+}
+.skills-overview-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px; }
+.skills-overview-heading h2 { margin:4px 0 0; color:#193755; font:800 clamp(16px,2vw,21px)/1.25 Inter,system-ui,sans-serif; }
+.skills-total-label { display:inline-flex; align-items:baseline; gap:8px; padding:9px 12px; border:1px solid #d4c8ff; border-radius:12px; background:#f0edff; color:#5842a4; font-size:10px; font-weight:900; letter-spacing:.08em; white-space:nowrap; }
+.skills-total-label strong { color:#193755; font-size:17px; letter-spacing:0; }
+.skill-score-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.skill-score-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 10px; min-width:0; min-height:76px; padding:11px 13px; border:1px solid #d8e4f0; border-radius:14px; background:#fff; color:#193755; text-decoration:none; transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease; }
+.skill-score-card:hover { transform:translateY(-2px); border-color:#8d73d9; box-shadow:0 8px 20px rgba(65,99,138,.10); }
+.skill-score-name { overflow:hidden; color:#4e6b86; font-size:12px; font-weight:800; text-overflow:ellipsis; }
+.skill-score-card > strong { grid-column:2; grid-row:1 / span 2; color:#193755; font:900 20px/1 Inter,system-ui,sans-serif; white-space:nowrap; }
+.skill-score-card > strong small { margin-left:4px; color:#71839a; font-size:10px; font-weight:800; }
+
+.lb-skills summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #5842a4;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+}
+.lb-skills dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 12px;
+  min-width: min(390px, 72vw);
+  margin: 8px 0 0;
+  padding: 10px;
+  border: 1px solid #d8e4f0;
+  border-radius: 12px;
+  background: #f9fcff;
+}
+.lb-skills dl div { display:flex; justify-content:space-between; gap:8px; color:#4e6b86; font-size:10px; }
+.lb-skills dt { font-weight:600; }
+.lb-skills dd { margin:0; color:#193755; font-weight:900; }
+
+@media (max-width: 900px) {
+  .gameLayout,
+  .reading-layout,
+  .dialogue-area {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .pit-arena { width: min(96vw, 620px); }
+  .skill-score-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  body {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  button,
+  select,
+  .btn,
+  .mode-tab,
+  .opt,
+  .q-opt,
+  .word-option,
+  .modal-btn,
+  [role="button"] {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .touch-controls { display: flex; }
+  .touch-controls:not(.touch-controls-side) { display: grid; }
+
+  .row,
+  .controls,
+  .header-right,
+  .hud,
+  .hud-row,
+  .mode-tabs,
+  .mode-nav {
+    flex-wrap: wrap;
+  }
+
+  .modal,
+  [role="dialog"] {
+    padding: 12px;
+  }
+
+  .modal-box,
+  .login-box {
+    width: min(100%, 520px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .hudLine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memoryBoard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .touch-controls-side { flex-wrap: wrap; }
+  .touch-key.touch-action { flex: 1 1 100%; }
+  .skills-overview-heading { align-items: flex-start; flex-direction: column; }
+  .skills-total-label { align-self: stretch; justify-content: space-between; }
+  .skill-score-grid { grid-template-columns: minmax(0, 1fr); }
+  .lb-skills dl { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: min(340px, 70vw); }
+}
+
+@media (max-width: 720px) {
+  #view-stations.active { display: block !important; min-height: 0 !important; }
+  #view-stations .pit-arena { display: none; }
+  #view-stations .pit-dashboard { margin-bottom: 14px; }
+  #view-stations > .global-progress { margin: 0 0 18px !important; }
+  .skills-overview { padding: 14px; }
+  .skill-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .station-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 24px;
+  }
+
+  .station-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 12px;
+    border: 1px solid #afc6de;
+    border-radius: 14px;
+    background: #f9fcff;
+    color: #193755;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(65, 99, 138, .09);
+  }
+
+  .station-shortcuts a:active { background: #eee9ff; }
+  .station-shortcuts span {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #e8e1ff;
+    color: #5842a4;
+    font-size: 11px;
+    font-weight: 900;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
