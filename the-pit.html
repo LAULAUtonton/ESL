@@ -980,9 +980,9 @@ body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,transparent 55%),lin
 
 <style id="pit-mobile-launcher">
 /* Shared mobile-launcher pattern for THE PIT station selector */
-#view-stations .pit-arena{display:none!important}
+#view-stations .pit-arena{display:block!important;grid-column:1/-1!important;grid-row:auto!important;width:min(100%,860px)!important;margin:8px auto 16px!important;padding:14px!important;border:1px solid rgba(255,255,255,.44)!important;border-radius:28px!important;background:rgba(10,31,76,.32)!important;box-shadow:0 20px 46px rgba(8,18,53,.28),inset 0 1px 0 rgba(255,255,255,.24)!important;backdrop-filter:blur(10px)}
 #view-stations .arena-label{margin:22px 0 12px;color:#526b85;font-size:12px;font-weight:900;letter-spacing:.13em}
-#view-stations .skills-overview{grid-column:1/-1!important;grid-row:auto!important;margin:0 0 22px!important;padding:clamp(16px,2.4vw,25px)!important;border:1px solid #d5e2ef!important;border-radius:24px!important;background:#f8fbff!important;box-shadow:0 12px 30px rgba(37,76,117,.08)!important}
+#view-stations .skills-overview{display:none!important;grid-column:1/-1!important;grid-row:auto!important;margin:0 0 22px!important;padding:clamp(16px,2.4vw,25px)!important;border:1px solid #d5e2ef!important;border-radius:24px!important;background:#f8fbff!important;box-shadow:0 12px 30px rgba(37,76,117,.08)!important}
 .skills-overview-heading{align-items:center!important}.skills-overview-heading h2{font-size:clamp(22px,3vw,30px)!important}.skill-score-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
 .skill-score-card{min-height:188px!important;padding:17px!important;border:1px solid #d8e4ef!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 20px rgba(37,76,117,.08)!important;justify-content:flex-start!important;gap:7px!important}
 .skill-score-card:before{content:"Aa";display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#eeeaff;color:#7052c8;font-size:20px;font-weight:900}
@@ -1003,8 +1003,23 @@ body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,transparent 55%),lin
 @media(prefers-reduced-motion:reduce){.skill-score-card{transition:none!important}}
 </style>
 <link rel="stylesheet" href="./launcher-icons.css">
+
+<style id="pit-hex-launcher">
+body.hub-console-wallpaper{background:radial-gradient(ellipse at 9% 15%,rgba(255,143,32,.92),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(230,49,74,.86),transparent 37%),radial-gradient(ellipse at 22% 96%,rgba(111,29,111,.86),transparent 34%),radial-gradient(ellipse at 84% 90%,rgba(17,107,208,.88),transparent 40%),linear-gradient(128deg,#e84d27,#e84445 26%,#93245e 43%,#0b347f 50%,#1677d1 58%,#d63256 68%,#ef7427 84%,#5f245f)!important}
+#view-stations .pit-hero-card,#view-stations .pit-mini-card,#view-stations .daily-circuit,#view-stations .global-progress{background:rgba(15,31,73,.66)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:0 14px 32px rgba(8,18,53,.2)!important;backdrop-filter:blur(14px)}
+#view-stations .pit-dashboard-kicker,#view-stations .pit-player-name,#view-stations .pit-mini-value,#view-stations .pit-player-sub,#view-stations .pit-mini-label,#view-stations .pit-mini-note,#view-stations .daily-circuit h2,#view-stations .daily-circuit-copy,#view-stations .daily-circuit-meta,#view-stations .gp-label,#view-stations .arena-label{color:#fff!important}
+#view-stations .tabs{background:rgba(15,31,73,.52)!important;border-color:#ffffff55!important;backdrop-filter:blur(14px)}#view-stations .tab{color:#fff!important}
+#view-stations .skills-overview{display:none!important}
+#view-stations .pit-center-ring{fill:rgba(255,255,255,.15)!important;stroke:#fff!important;stroke-width:5!important}
+#view-stations .pit-center{fill:rgba(17,38,86,.95)!important;stroke:#fff!important;stroke-width:4!important}
+#view-stations .pit-center-title,#view-stations .pit-center-sub,#view-stations .pit-center-help{fill:#fff!important}
+.pit-app-icon-bg{fill:rgba(255,255,255,.97);stroke:#fff;stroke-width:2;filter:drop-shadow(0 3px 5px rgba(8,20,48,.25))}.pit-app-icon-glyph{font-family:Inter,system-ui,sans-serif;font-size:23px;font-weight:900;text-anchor:middle;dominant-baseline:middle}
+.pit-sector-code{font-size:16px!important;fill:#fff!important;font-weight:850!important}.pit-sector-label{font-size:20px!important;fill:#fff!important;font-weight:900!important}.pit-sector-score{font-size:15px!important;fill:#fff!important;font-weight:700!important}
+@media(max-width:700px){#view-stations .pit-arena{width:100%!important;padding:6px!important}.pit-sector-label{font-size:19px!important}.pit-sector-score{font-size:14px!important}}
+@media(max-width:430px){#view-stations .pit-arena{padding:2px!important}.pit-sector-code{font-size:14px!important}.pit-sector-label{font-size:17px!important}.pit-sector-score{font-size:12px!important}}
+</style>
 </head>
-<body>
+<body class="hub-console-wallpaper">
 
 <div class="bg-glow"></div>
 <div class="bg-grid"></div>
@@ -1085,63 +1100,63 @@ body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,transparent 55%),lin
     <div class="pit-arena" data-testid="pit-nonagon">
       <svg class="pit-map" viewBox="50 60 700 700" role="img" aria-label="THE PIT station selector">
         <a class="pit-sector-link" href="./stations/vocabulary.html" aria-label="Vocabulary">
-          <polygon class="pit-sector" fill="#7c3aed" points="287.1,89.9 512.9,89.9 451.3,259 348.7,259"/>
-          <text class="pit-sector-code" x="400" y="143">01 · Aa</text>
-          <text class="pit-sector-label" x="400" y="169">Vocabulary</text>
-          <text class="pit-sector-score" x="400" y="191">Score · <tspan id="sc-vocabulary">0</tspan></text>
+          <polygon class="pit-sector" fill="#7c3aed" points="287.1,89.9 512.9,89.9 451.3,259 348.7,259"/><polygon class="pit-app-icon-bg" points="401,96 423,109 423,135 401,148 379,135 379,109"/><text class="pit-app-icon-glyph" x="401" y="123" fill="#7c3aed">Aa</text>
+          <text class="pit-sector-code" x="400" y="160">01 · Aa</text>
+          <text class="pit-sector-label" x="400" y="184">Vocabulary</text>
+          <text class="pit-sector-score" x="400" y="207">Score · <tspan id="sc-vocabulary">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/writing.html" aria-label="Writing">
-          <polygon class="pit-sector" fill="#0f9f8e" points="512.9,89.9 685.8,235 529.9,325 451.3,259"/>
+          <polygon class="pit-sector" fill="#0f9f8e" points="512.9,89.9 685.8,235 529.9,325 451.3,259"/><polygon class="pit-app-icon-bg" points="552,136 574,149 574,175 552,188 530,175 530,149"/><text class="pit-app-icon-glyph" x="552" y="163" fill="#0f9f8e">✎</text>
           <text class="pit-sector-code" x="551.1" y="198">02 · Wr</text>
-          <text class="pit-sector-label" x="551.1" y="224">Writing</text>
-          <text class="pit-sector-score" x="551.1" y="246">Score · <tspan id="sc-writing">0</tspan></text>
+          <text class="pit-sector-label" x="551.1" y="222">Writing</text>
+          <text class="pit-sector-score" x="551.1" y="245">Score · <tspan id="sc-writing">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/reading.html" aria-label="Reading">
-          <polygon class="pit-sector" fill="#22a447" points="685.8,235 725,457.3 547.7,426 529.9,325"/>
+          <polygon class="pit-sector" fill="#22a447" points="685.8,235 725,457.3 547.7,426 529.9,325"/><polygon class="pit-app-icon-bg" points="631,270 653,283 653,309 631,322 609,309 609,283"/><text class="pit-app-icon-glyph" x="631" y="297" fill="#22a447">▤</text>
           <text class="pit-sector-code" x="631.4" y="337">03 · Rd</text>
-          <text class="pit-sector-label" x="631.4" y="363">Reading</text>
-          <text class="pit-sector-score" x="631.4" y="385">Score · <tspan id="sc-reading">0</tspan></text>
+          <text class="pit-sector-label" x="631.4" y="361">Reading</text>
+          <text class="pit-sector-score" x="631.4" y="384">Score · <tspan id="sc-reading">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/speaking.html" aria-label="Speaking">
-          <polygon class="pit-sector" fill="#2f7bdc" points="725,457.3 612.1,652.8 496.4,514.9 547.7,426"/>
+          <polygon class="pit-sector" fill="#2f7bdc" points="725,457.3 612.1,652.8 496.4,514.9 547.7,426"/><polygon class="pit-app-icon-bg" points="603,425 625,438 625,464 603,477 581,464 581,438"/><text class="pit-app-icon-glyph" x="603" y="452" fill="#2f7bdc">◉</text>
           <text class="pit-sector-code" x="603.5" y="495">04 · Sp</text>
-          <text class="pit-sector-label" x="603.5" y="521">Speaking</text>
-          <text class="pit-sector-score" x="603.5" y="543">Score · <tspan id="sc-speaking">0</tspan></text>
+          <text class="pit-sector-label" x="603.5" y="519">Speaking</text>
+          <text class="pit-sector-score" x="603.5" y="542">Score · <tspan id="sc-speaking">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/listening.html" aria-label="Listening">
-          <polygon class="pit-sector" fill="#d78b09" points="612.1,652.8 400,730 400,550 496.4,514.9"/>
-          <text class="pit-sector-code" x="480.4" y="599">05 · Li</text>
-          <text class="pit-sector-label" x="480.4" y="625">Listening</text>
-          <text class="pit-sector-score" x="480.4" y="647">Score · <tspan id="sc-listening">0</tspan></text>
+          <polygon class="pit-sector" fill="#d78b09" points="612.1,652.8 400,730 400,550 496.4,514.9"/><polygon class="pit-app-icon-bg" points="480,558 502,571 502,597 480,610 458,597 458,571"/><text class="pit-app-icon-glyph" x="480" y="585" fill="#d78b09">♫</text>
+          <text class="pit-sector-code" x="480.4" y="613">05 · Li</text>
+          <text class="pit-sector-label" x="480.4" y="637">Listening</text>
+          <text class="pit-sector-score" x="480.4" y="660">Score · <tspan id="sc-listening">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/funnycorner.html" aria-label="Funny Corner">
-          <polygon class="pit-sector" fill="#d9438c" points="400,730 187.9,652.8 303.6,514.9 400,550"/>
-          <text class="pit-sector-code" x="319.6" y="599">06 · Ha</text>
-          <text class="pit-sector-label" x="319.6" y="625">Funny Corner</text>
-          <text class="pit-sector-score" x="319.6" y="647">Score · <tspan id="sc-funnycorner">0</tspan></text>
+          <polygon class="pit-sector" fill="#d9438c" points="400,730 187.9,652.8 303.6,514.9 400,550"/><polygon class="pit-app-icon-bg" points="320,558 342,571 342,597 320,610 298,597 298,571"/><text class="pit-app-icon-glyph" x="320" y="585" fill="#d9438c">☻</text>
+          <text class="pit-sector-code" x="319.6" y="613">06 · Ha</text>
+          <text class="pit-sector-label" x="319.6" y="637">Funny Corner</text>
+          <text class="pit-sector-score" x="319.6" y="660">Score · <tspan id="sc-funnycorner">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/games.html" aria-label="Games">
-          <polygon class="pit-sector" fill="#d94848" points="187.9,652.8 75,457.3 252.3,426 303.6,514.9"/>
+          <polygon class="pit-sector" fill="#d94848" points="187.9,652.8 75,457.3 252.3,426 303.6,514.9"/><polygon class="pit-app-icon-bg" points="197,425 219,438 219,464 197,477 175,464 175,438"/><text class="pit-app-icon-glyph" x="197" y="452" fill="#d94848">✦</text>
           <text class="pit-sector-code" x="196.5" y="495">07 · Gm</text>
-          <text class="pit-sector-label" x="196.5" y="521">Games</text>
-          <text class="pit-sector-score" x="196.5" y="543">Score · <tspan id="sc-games">0</tspan></text>
+          <text class="pit-sector-label" x="196.5" y="519">Games</text>
+          <text class="pit-sector-score" x="196.5" y="542">Score · <tspan id="sc-games">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/challenge.html" aria-label="Challenge">
-          <polygon class="pit-sector" fill="#b62f63" points="75,457.3 114.2,235 270.1,325 252.3,426"/>
+          <polygon class="pit-sector" fill="#b62f63" points="75,457.3 114.2,235 270.1,325 252.3,426"/><polygon class="pit-app-icon-bg" points="169,270 191,283 191,309 169,322 147,309 147,283"/><text class="pit-app-icon-glyph" x="169" y="297" fill="#b62f63">⚡</text>
           <text class="pit-sector-code" x="168.6" y="337">08 · Ch</text>
-          <text class="pit-sector-label" x="168.6" y="363">Challenge</text>
-          <text class="pit-sector-score" x="168.6" y="385">Score · <tspan id="sc-challenge">0</tspan></text>
+          <text class="pit-sector-label" x="168.6" y="361">Challenge</text>
+          <text class="pit-sector-score" x="168.6" y="384">Score · <tspan id="sc-challenge">0</tspan></text>
         </a>
         <a class="pit-sector-link" href="./stations/grammar.html" aria-label="Grammar">
-          <polygon class="pit-sector" fill="#596579" points="114.2,235 287.1,89.9 348.7,259 270.1,325"/>
+          <polygon class="pit-sector" fill="#596579" points="114.2,235 287.1,89.9 348.7,259 270.1,325"/><polygon class="pit-app-icon-bg" points="251,136 273,149 273,175 251,188 229,175 229,149"/><text class="pit-app-icon-glyph" x="251" y="163" fill="#596579">✓</text>
           <text class="pit-sector-code" x="248.9" y="198">09 · Gr</text>
-          <text class="pit-sector-label" x="248.9" y="224">Grammar</text>
-          <text class="pit-sector-score" x="248.9" y="246">Score · <tspan id="sc-grammar">0</tspan></text>
+          <text class="pit-sector-label" x="248.9" y="222">Grammar</text>
+          <text class="pit-sector-score" x="248.9" y="245">Score · <tspan id="sc-grammar">0</tspan></text>
         </a>
 
         <a class="pit-center-link" href="./index.html" aria-label="Back to main console">
-          <circle class="pit-center-ring" cx="400" cy="400" r="155"/>
-          <circle class="pit-center" cx="400" cy="400" r="132"/>
+          <polygon class="pit-center-ring" points="400,244 535,322 535,478 400,556 265,478 265,322"/>
+          <polygon class="pit-center" points="400,266 516,333 516,467 400,534 284,467 284,333"/>
           <text class="pit-center-title" id="pitCenterTitle" x="400" y="382">THE PIT</text>
           <text class="pit-center-sub" id="pitCenterSub" x="400" y="412">ENGLISH LANGUAGE ARENA</text>
           <text class="pit-center-help" id="pitCenterHelp" x="400" y="444">BACK TO HUB HOME</text>

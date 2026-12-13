@@ -1,4 +1,4 @@
-/* Shared app icon system for every English Learning Hub launcher */
+/* One shared app icon scale and color system across all Hub consoles. */
 :root{--hub-app-icon-size:96px;--hub-app-icon-radius:27px}
 .hub-app-icon{width:var(--hub-app-icon-size)!important;height:var(--hub-app-icon-size)!important;flex:0 0 var(--hub-app-icon-size);display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.82);border-radius:var(--hub-app-icon-radius);background:linear-gradient(145deg,var(--hub-icon-hi,#9c61da),var(--hub-icon,#6654c9));box-shadow:0 11px 26px rgba(20,35,75,.22),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .18s ease,box-shadow .18s ease}
 .hub-app-icon svg{display:block;width:44%;height:44%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -9,7 +9,14 @@
 @media(max-width:430px){:root{--hub-app-icon-size:74px;--hub-app-icon-radius:21px}}
 @media(prefers-reduced-motion:reduce){.hub-app-icon{transition:none!important}}
 
-/* THE PIT's station tiles use the same icon component as the Hub apps. */
-.skill-score-card:before{display:none!important;content:none!important}
-.skill-score-card{align-items:center!important;text-align:center!important}
-.skill-score-card .hub-app-icon{margin:0 auto 2px}
+/* Shared vivid wallpaper for the module consoles: saturated, with enough contrast for text. */
+body.hub-console-wallpaper{min-height:100vh;color:#fff!important;background:radial-gradient(ellipse at 9% 15%,rgba(255,143,32,.92),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(230,49,74,.86),transparent 37%),radial-gradient(ellipse at 22% 96%,rgba(111,29,111,.86),transparent 34%),radial-gradient(ellipse at 84% 90%,rgba(17,107,208,.88),transparent 40%),linear-gradient(128deg,#e84d27 0%,#e84445 26%,#93245e 43%,#0b347f 50%,#1677d1 58%,#d63256 68%,#ef7427 84%,#5f245f 100%)!important;background-attachment:fixed!important}
+body.hub-console-wallpaper .hub-glass{background:rgba(16,31,75,.48)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:0 16px 38px rgba(8,16,49,.24),inset 0 1px 0 rgba(255,255,255,.15)!important;backdrop-filter:blur(16px)}
+body.hub-console-wallpaper .hub-nav-link{border-color:rgba(255,255,255,.46)!important;background:rgba(24,36,82,.48)!important;color:#fff!important}
+body.hub-console-wallpaper .hub-copy{color:rgba(255,255,255,.9)!important}
+
+/* Hexagonal app marks for the original THE PIT arena. */
+.pit-app-icon-bg{fill:rgba(255,255,255,.97);stroke:rgba(255,255,255,.94);stroke-width:2;filter:drop-shadow(0 3px 5px rgba(8,20,48,.25))}
+.pit-app-icon-glyph{font-family:Inter,system-ui,sans-serif;font-size:23px;font-weight:900;text-anchor:middle;dominant-baseline:middle}
+.pit-center,.pit-center-ring{stroke-linejoin:round!important}
+@media(max-width:620px){.pit-app-icon-glyph{font-size:21px}}
