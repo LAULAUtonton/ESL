@@ -12,53 +12,57 @@
 body{
   min-height:100vh;
   font-family:Inter,system-ui,sans-serif;
-  color:#193755;
+  color:#fff;
   background:
-    radial-gradient(circle at 18% 10%,rgba(141,115,217,.12),transparent 30rem),
-    radial-gradient(circle at 82% 82%,rgba(63,197,139,.12),transparent 28rem),
-    linear-gradient(145deg,#DDEBFA,#F7FBFF 55%,#E6F4F3);
+    radial-gradient(circle at 18% 10%,rgba(71,211,255,.18),transparent 30rem),
+    radial-gradient(circle at 82% 82%,rgba(255,210,92,.15),transparent 28rem),
+    #0b1625;
 }
 .wrap{width:min(1100px,100%);margin:auto;padding:34px 20px 52px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px}
 .brand{font:900 18px Orbitron,sans-serif;letter-spacing:.08em}
-.back{padding:10px 14px;border-radius:11px;border:1px solid #AFC6DE;background:#F9FCFF;color:#193755;text-decoration:none;font-size:11px;font-weight:800}
+.back{padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
 .hero{text-align:center;margin-bottom:34px}
 .kicker{font:800 11px Orbitron,sans-serif;letter-spacing:.24em;color:#7ddfff}
 h1{margin:12px 0 10px;font:900 clamp(40px,7vw,72px)/1 Orbitron,sans-serif}
-.hero p{max-width:650px;margin:0 auto;color:#4E6B86;line-height:1.65}
+.hero p{max-width:650px;margin:0 auto;color:#bdcada;line-height:1.65}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{
   min-height:330px;
   padding:28px;
   border-radius:26px;
   text-decoration:none;
-  color:#193755;
+  color:#fff;
   display:flex;
   flex-direction:column;
   position:relative;
   overflow:hidden;
-  border:2px solid #AFC6DE;
-  background:#F9FCFF;
-  box-shadow:0 16px 36px rgba(73,108,145,.14);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 24px 60px rgba(0,0,0,.25);
   transition:transform .2s ease,box-shadow .2s ease;
 }
 .card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 32px 80px rgba(0,0,0,.34);outline:none}
-.idioms{background:linear-gradient(145deg,#F9FCFF,#F1EDFF)}
-.language{background:linear-gradient(145deg,#F9FCFF,#E7F7F6)}
+.idioms{background:linear-gradient(145deg,#6f46d9,#9b5de5)}
+.language{background:linear-gradient(145deg,#138aa8,#21b7a8)}
 .label{font:800 10px Orbitron,sans-serif;letter-spacing:.18em;opacity:.78}
 .card h2{margin:48px 0 12px;font:900 clamp(28px,4vw,42px)/1.05 Orbitron,sans-serif}
-.card p{margin:0;max-width:420px;line-height:1.6;color:#4E6B86}
+.card p{margin:0;max-width:420px;line-height:1.6;color:rgba(255,255,255,.88)}
 .enter{margin-top:auto;padding-top:30px;display:flex;justify-content:space-between;align-items:center;font:800 11px Orbitron,sans-serif;letter-spacing:.12em}
-.arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#806ac4;color:#fff;font-size:20px}
+.arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;color:#172033;font-size:20px}
 @media(max-width:720px){.games{grid-template-columns:1fr}.card{min-height:260px}.top{margin-bottom:30px}}
 </style>
-  <link rel="stylesheet" href="./console-theme.css">
+
+<style id="hub-light-launcher">
+:root{color-scheme:light}body{color:#193451!important;background:radial-gradient(ellipse at 50% -18%,#fff 0,transparent 58%),linear-gradient(145deg,#eaf3ff,#f7faff 52%,#e8f4ff)!important}.wrap{width:min(1120px,100%);padding:24px clamp(15px,4vw,42px) 40px}.top{margin-bottom:28px}.brand{font:800 13px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#193451}.back{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #dce7f1;border-radius:13px;background:#fff;color:#284761;font-size:12px}.hero{text-align:left;margin:0 auto 24px;max-width:760px}.kicker{color:#52769c}.hero p{color:#607891}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-height:220px;padding:22px;border-radius:22px;background:#fff!important;color:#193451!important;border:1px solid #dce7f1;box-shadow:0 12px 30px rgba(34,75,116,.10)}.card h2{margin:20px 0 10px;font:800 clamp(22px,3vw,30px)/1.1 Inter,system-ui,sans-serif;color:#193451}.card p{color:#607891}.idioms,.language{background:#fff!important}.idioms h2{color:#7056c8}.language h2{color:#147f98}.enter{padding-top:18px;color:#3d5d7d}.arrow{width:34px;height:34px;border-radius:11px;background:#edf3fa;color:#345a7c}.label{color:#607891}
+@media(max-width:620px){.top{align-items:flex-start;flex-direction:column;gap:10px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:220px;padding:16px}.card h2{margin-top:16px;font-size:20px}.card p{font-size:13px}.enter{font-size:10px;letter-spacing:.04em}}
+@media(max-width:360px){.games{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
-    <div class="brand">TRIVIAL ZONE</div>
-    <a class="back" href="./index.html">BACK TO MAIN CONSOLE</a>
+    <div class="brand">THE ENGLISH LEARNING HUB · TRIVIALS</div>
+    <a class="back" href="./index.html">← ENGLISH LEARNING HUB</a>
   </div>
   <header class="hero">
     <div class="kicker">OPTION B · QUIZ ARCADE</div>
