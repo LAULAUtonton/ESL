@@ -1,220 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>English Games Console</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf5ff">
+<title>The English Learning Hub</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1422;--surface:#121d2d;--text:#f8fafc;--muted:#aab8ca;--line:rgba(226,232,240,.14);--pit:#b394ff;--pit2:#ef7eb8;--tz:#66d6ff;--tz2:#f5d86e}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--text);background:
-linear-gradient(135deg,#132238 0%,#182a44 42%,#16263d 68%,#1b2344 100%);
-overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
-radial-gradient(circle at 16% 14%,rgba(179,148,255,.26),transparent 31%),
-radial-gradient(circle at 84% 72%,rgba(102,214,255,.20),transparent 34%),
-radial-gradient(circle at 54% 38%,rgba(65,105,225,.10),transparent 38%),
-linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-background-size:auto,auto,auto,72px 72px,72px 72px}
-.console{position:relative;z-index:1;width:min(1180px,100%);min-height:100vh;margin:auto;padding:clamp(26px,5vw,62px) clamp(18px,4vw,42px);display:flex;flex-direction:column}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(40px,7vh,78px);color:#9fb0c5;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.system-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ee0b2;box-shadow:0 0 0 5px rgba(126,224,178,.08);margin-right:9px}
-.hero{text-align:center;margin-bottom:clamp(34px,6vh,64px)}.kicker{font:700 11px Orbitron,sans-serif;letter-spacing:.34em;color:#adbad0;margin-bottom:14px}.title{margin:0;font:900 clamp(38px,7vw,76px)/.98 Orbitron,sans-serif;letter-spacing:.035em}.subtitle{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:clamp(14px,1.8vw,17px);line-height:1.65}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
-.game{position:relative;min-height:320px;border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,42px);text-decoration:none;color:inherit;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 26px 70px rgba(0,0,0,.25);display:flex;flex-direction:column;isolation:isolate;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.game:before{content:"";position:absolute;inset:0;z-index:-2}.game:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-105px;filter:blur(2px);z-index:-1;opacity:.75}
-.game.pit:before{background:linear-gradient(140deg,rgba(179,148,255,.10),transparent 48%)}.game.pit:after{background:radial-gradient(circle,rgba(239,126,184,.32),rgba(179,148,255,.08) 55%,transparent 70%)}
-.game.trivial:before{background:linear-gradient(140deg,rgba(102,214,255,.08),transparent 48%)}.game.trivial:after{background:radial-gradient(circle,rgba(245,216,110,.22),rgba(102,214,255,.08) 55%,transparent 70%)}
-.game.escape:before{background:linear-gradient(140deg,rgba(74,222,128,.08),transparent 48%)}.game.escape:after{background:radial-gradient(circle,rgba(250,204,21,.20),rgba(74,222,128,.08) 55%,transparent 70%)}
-.game.library:before{background:linear-gradient(140deg,rgba(255,160,91,.10),transparent 48%)}.game.library:after{background:radial-gradient(circle,rgba(255,190,115,.24),rgba(255,134,116,.08) 55%,transparent 70%)}
-.game:hover,.game:focus-visible{transform:translateY(-6px);box-shadow:0 34px 90px rgba(0,0,0,.34);outline:none}.game.pit:hover,.game.pit:focus-visible{border-color:rgba(179,148,255,.56)}.game.trivial:hover,.game.trivial:focus-visible{border-color:rgba(102,214,255,.50)}.game.escape:hover,.game.escape:focus-visible{border-color:rgba(74,222,128,.50)}.game.library:hover,.game.library:focus-visible{border-color:rgba(255,160,91,.56)}
-.option{display:flex;align-items:center;justify-content:space-between;gap:14px;font:700 11px Orbitron,sans-serif;letter-spacing:.16em;color:#b7c4d6}.badge{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.035)}
-.game h2{margin:44px 0 12px;font:900 clamp(30px,4.2vw,48px)/1 Orbitron,sans-serif;letter-spacing:.025em}.pit h2{color:#d6c5ff}.trivial h2{color:#a4e8ff}.escape h2{color:#9be7b2}.library h2{color:#ffc18d}.desc{margin:0;max-width:430px;color:#c5d0df;line-height:1.65;font-size:15px}.meta{margin-top:17px;color:#8fa0b6;font-size:12px;font-weight:700;letter-spacing:.04em}
-.enter{margin-top:auto;padding-top:38px;display:flex;align-items:center;justify-content:space-between;font:800 12px Orbitron,sans-serif;letter-spacing:.13em}.arrow{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f8fafc;color:#0c1422;font-size:22px;transition:transform .2s ease}.game:hover .arrow,.game:focus-visible .arrow{transform:translateX(3px)}.trivial .arrow{background:rgba(255,255,255,.07);color:#c8d5e5;border:1px solid rgba(255,255,255,.12);font-size:13px;width:auto;padding:0 14px}
-.bottom{margin-top:auto;padding-top:32px;text-align:center;color:#71839a;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-@media(max-width:760px){.topline{margin-bottom:36px}.game{min-height:280px}.game h2{margin-top:36px}.hero{margin-bottom:30px}}
-@media(max-width:560px){.games{grid-template-columns:1fr}.game{min-height:250px}}
-@media(max-width:430px){.console{padding-left:14px;padding-right:14px}.game{border-radius:22px;padding:23px}.subtitle{font-size:14px}.topline span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* ===== MAIN CONSOLE NEON ===== */
-.game{
-  border:1px solid rgba(255,255,255,.12)!important;
-  box-shadow:
-    0 22px 54px rgba(0,0,0,.24),
-    inset 0 1px 0 rgba(255,255,255,.04)!important;
-}
-.game::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:28px;
-  padding:1px;
-  pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  opacity:.95;
-}
-.game.pit::before{
-  background:linear-gradient(135deg,#b394ff,#ef7eb8,#7aa7ff);
-  box-shadow:0 0 24px rgba(179,148,255,.32);
-}
-.game.trivial::before{
-  background:linear-gradient(135deg,#66d6ff,#7cf7d4,#f5d86e);
-  box-shadow:0 0 24px rgba(102,214,255,.30);
-}
-.game.escape::before{
-  background:linear-gradient(135deg,#66f0a8,#f6d75e,#8be9fd);
-  box-shadow:0 0 24px rgba(102,240,168,.28);
-}
-.game.library::before{
-  background:linear-gradient(135deg,#ffb36e,#ff8f9b,#ffd98a);
-  box-shadow:0 0 24px rgba(255,160,91,.28);
-}
-.game:hover,.game:focus-visible{
-  transform:translateY(-7px)!important;
-  box-shadow:
-    0 34px 84px rgba(0,0,0,.30),
-    0 0 30px rgba(120,140,255,.10)!important;
-}
-.game.pit:hover,.game.pit:focus-visible{
-  box-shadow:0 34px 84px rgba(0,0,0,.30),0 0 34px rgba(179,148,255,.22)!important;
-}
-.game.trivial:hover,.game.trivial:focus-visible{
-  box-shadow:0 34px 84px rgba(0,0,0,.30),0 0 34px rgba(102,214,255,.20)!important;
-}
-.game.escape:hover,.game.escape:focus-visible{
-  box-shadow:0 34px 84px rgba(0,0,0,.30),0 0 34px rgba(102,240,168,.18)!important;
-}
-.game.library:hover,.game.library:focus-visible{
-  box-shadow:0 34px 84px rgba(0,0,0,.30),0 0 34px rgba(255,160,91,.18)!important;
-}
-
-/* ===== SKY TECH ACCESSIBILITY PALETTE ===== */
-:root{
-  color-scheme:light;
-  --bg:#DDEBFA;
-  --top:#CBDDF3;
-  --card:#F9FCFF;
-  --text:#193755;
-  --muted:#425F7C;
-  --line:#AFC6DE;
-  --pit:#8D73D9;
-  --trivial:#28B8E0;
-  --scape:#3FC58B;
-  --library:#E28A50;
-}
-body{
-  color:var(--text);
-  background:linear-gradient(145deg,#DDEBFA 0%,#CBDDF3 44%,#EEF6FF 100%);
-  font-weight:700;
-}
-body:before{
-  background:
-    radial-gradient(circle at 15% 12%,rgba(141,115,217,.18),transparent 30%),
-    radial-gradient(circle at 84% 73%,rgba(40,184,224,.15),transparent 32%),
-    linear-gradient(rgba(25,55,85,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(25,55,85,.035) 1px,transparent 1px);
-  background-size:auto,auto,72px 72px,72px 72px;
-}
-.topline,.kicker,.subtitle,.option,.desc,.meta,.bottom{color:var(--text);text-shadow:none}
-.title{color:var(--text);text-shadow:none}
-.system-dot{background:var(--scape);box-shadow:0 0 0 5px rgba(63,197,139,.16)}
-.game{
-  background:var(--card);
-  border:3px solid var(--line);
-  box-shadow:0 16px 36px rgba(73,108,145,.18);
-}
-.game:hover,.game:focus-visible{
-  transform:translateY(-6px);
-  box-shadow:0 22px 44px rgba(73,108,145,.24);
-}
-.game:before,.game:after{opacity:.2}
-.game.pit{border-color:#B7A8E8}
-.game.trivial{border-color:#8EDCED}
-.game.escape{border-color:#91DEBB}
-.game.library{border-color:#F0C3A4}
-.game.pit:hover,.game.pit:focus-visible{border-color:var(--pit)}
-.game.trivial:hover,.game.trivial:focus-visible{border-color:var(--trivial)}
-.game.escape:hover,.game.escape:focus-visible{border-color:var(--scape)}
-.game.library:hover,.game.library:focus-visible{border-color:var(--library)}
-.game h2{color:var(--text)!important;text-shadow:none}
-.pit h2{color:var(--pit)!important}
-.trivial h2{color:#168FB0!important}
-.escape h2{color:#24885F!important}
-.library h2{color:#B9602A!important}
-.badge{
-  background:#FFFFFF;
-  color:var(--text);
-  border:2px solid var(--line);
-  box-shadow:none;
-}
-.pit .badge{border-color:#B7A8E8}
-.trivial .badge{border-color:#8EDCED}
-.escape .badge{border-color:#91DEBB}
-.library .badge{border-color:#F0C3A4}
-.desc{color:#274966;font-weight:800}
-.meta{color:#52708C;font-weight:900}
-.enter{color:var(--text)}
-.arrow{
-  background:#FFFFFF;
-  color:var(--text);
-  border:2px solid var(--line);
-  box-shadow:0 7px 16px rgba(73,108,145,.14);
-}
-.pit .arrow{background:var(--pit);color:#fff;border-color:var(--pit)}
-.trivial .arrow{background:var(--trivial);color:#fff;border-color:var(--trivial)}
-.escape .arrow{background:var(--scape);color:#fff;border-color:var(--scape)}
-.library .arrow{background:var(--library);color:#fff;border-color:var(--library)}
-@media(max-width:760px){
-  .game{background:#F9FCFF}
-}
-
+:root{color-scheme:light;--ink:#193451;--muted:#607891;--paper:#fff;--line:#dce7f1;--bg:#edf5ff;--shadow:0 12px 30px rgba(34,75,116,.10)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#fff 0,transparent 58%),linear-gradient(145deg,#eaf3ff,#f7faff 52%,#e8f4ff)}
+.shell{width:min(1160px,100%);min-height:100vh;margin:auto;padding:max(18px,env(safe-area-inset-top)) clamp(16px,4vw,48px) max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.status{height:42px;display:flex;justify-content:space-between;align-items:center;color:#607891;font-size:12px;font-weight:750}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:.04em}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#dceaff;color:#3b68a7;font-weight:900}
+.status-right{display:flex;align-items:center;gap:8px}.ready{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#e8f8ef;color:#24764b;font-size:11px;font-weight:800}.ready:before{content:"";width:7px;height:7px;border-radius:50%;background:#39b978}
+.hero{padding:clamp(34px,7vh,76px) 0 30px;text-align:center}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:.2em;color:#52769c;text-transform:uppercase}
+h1{margin:12px 0 10px;font-size:clamp(32px,6.1vw,64px);line-height:1.04;letter-spacing:-.055em;font-weight:850}
+.intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(15px,1.8vw,18px);line-height:1.6}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:14px 0 16px}
+.section-head h2{margin:0;font-size:17px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.app{--tone:#7056c8;--soft:#efeafd;position:relative;min-height:245px;padding:22px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.92);box-shadow:var(--shadow);color:inherit;text-decoration:none;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.app:hover,.app:focus-visible{transform:translateY(-5px);border-color:color-mix(in srgb,var(--tone) 44%,white);box-shadow:0 20px 38px rgba(34,75,116,.16);outline:none}
+.app:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.app.library{--tone:#bd6a39;--soft:#fff0e4}.app.escape{--tone:#23855f;--soft:#e6f7ee}.app.trivial{--tone:#147fa0;--soft:#e3f6fb}
+.app-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#71869a;letter-spacing:.08em;text-transform:uppercase}
+.app-icon{width:62px;height:62px;margin:23px 0 17px;border-radius:19px;background:var(--soft);color:var(--tone);display:grid;place-items:center}
+.app-icon svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app h3{margin:0;color:var(--ink);font-size:20px;letter-spacing:-.035em}
+.app p{margin:8px 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
+.launch{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--tone);font-size:12px;font-weight:850;letter-spacing:.02em}
+.go{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:var(--soft);font-size:19px;transition:transform .18s ease}.app:hover .go{transform:translateX(3px)}
+.add-app{min-height:245px;display:grid;place-content:center;text-align:center;padding:22px;border:2px dashed #cbd9e8;border-radius:24px;color:#7489a0;background:rgba(255,255,255,.44)}
+.add-icon{width:48px;height:48px;margin:0 auto 12px;display:grid;place-items:center;border-radius:16px;background:#e8f0f8;font-size:25px;font-weight:500}.add-app strong{font-size:15px;color:#506983}.add-app span{margin-top:5px;font-size:12px}
+.footer{margin-top:auto;padding-top:34px;text-align:center;color:#7489a0;font-size:12px}
+@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding-left:15px;padding-right:15px}.status{height:38px}.hero{padding:33px 0 23px}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.apps{gap:11px}.app{min-height:208px;padding:16px;border-radius:20px}.app-icon{width:54px;height:54px;margin:18px 0 13px;border-radius:16px}.app h3{font-size:17px}.app p{font-size:12px}.add-app{min-height:208px;padding:12px}}
+@media(max-width:360px){.apps{grid-template-columns:1fr}.app,.add-app{min-height:190px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
-  <link rel="stylesheet" href="./console-theme.css">
 </head>
 <body>
-<main class="console">
-  <div class="topline"><span><span class="system-dot"></span>English Learning Console</span><span>4 learning zones</span></div>
+<main class="shell">
+  <div class="status">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">H</span><span>THE ENGLISH LEARNING HUB</span></div>
+    <div class="status-right"><span class="ready">4 spaces ready</span></div>
+  </div>
   <header class="hero">
-    <div class="kicker">ONE PLACE · FOUR ZONES</div>
-    <h1 class="title">LEARNING CONSOLE</h1>
-    <p class="subtitle">Choose a space to practise, explore, and play. Each zone opens directly on this device.</p>
+    <div class="eyebrow">Your English learning space</div>
+    <h1>What would you like<br>to explore?</h1>
+    <p class="intro">Choose an app to practise, read, solve a mission or play. Your learning spaces all start here.</p>
   </header>
-  <section class="games" aria-label="Learning zones">
-    <a class="game pit" href="./the-pit.html" aria-label="Open The Pit">
-      <div class="option"><span>01 · PRACTISE</span><span class="badge">LIVE</span></div>
-      <h2>THE PIT</h2>
-      <p class="desc">Build English skills through focused stations, games, challenges, and progress tracking.</p>
-      <div class="meta">Skills · score · achievements · class ranking</div>
-      <div class="enter"><span>ENTER THE PIT</span><span class="arrow" aria-hidden="true">→</span></div>
-    </a>
-    <a class="game library" href="./library.html" aria-label="Open the Library">
-      <div class="option"><span>02 · EXPLORE</span><span class="badge">LIVE</span></div>
-      <h2>THE LIBRARY</h2>
-      <p class="desc">Find reading texts, listening activities, and vocabulary collections in one study space.</p>
-      <div class="meta">Reading · listening · vocabulary</div>
-      <div class="enter"><span>ENTER THE LIBRARY</span><span class="arrow" aria-hidden="true">→</span></div>
-    </a>
-    <a class="game escape" href="./scape-room/game.html" aria-label="Open Scape Rooms">
-      <div class="option"><span>03 · SOLVE</span><span class="badge">LIVE</span></div>
-      <h2>SCAPE ROOMS</h2>
-      <p class="desc">Work through English missions, follow clues, and make choices to escape.</p>
-      <div class="meta">Missions · clues · multiple endings</div>
-      <div class="enter"><span>ENTER SCAPE ROOMS</span><span class="arrow" aria-hidden="true">→</span></div>
-    </a>
-    <a class="game trivial" href="./trivial-zone.html" aria-label="Open Trivials">
-      <div class="option"><span>04 · COMPETE</span><span class="badge">LIVE</span></div>
-      <h2>TRIVIALS</h2>
-      <p class="desc">Play quick quiz games, test what you know, and challenge yourself with English trivia.</p>
-      <div class="meta">Idioms · languages · quiz games</div>
-      <div class="enter"><span>ENTER TRIVIALS</span><span class="arrow" aria-hidden="true">→</span></div>
-    </a>
+  <section aria-labelledby="apps-title">
+    <div class="section-head"><h2 id="apps-title">Your apps</h2><p>Tap a card to open it</p></div>
+    <div class="apps">
+      <a class="app pit" href="./the-pit.html" aria-label="Open THE PIT">
+        <div class="app-top"><span>Practise</span><span>01</span></div><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 9v14l-11 6L5 23V9z"/><path d="m11 17 3 3 7-8"/></svg></div>
+        <h3>THE PIT</h3><p>Build your English skills, track points and unlock achievements.</p><div class="launch"><span>Open THE PIT</span><span class="go" aria-hidden="true">›</span></div>
+      </a>
+      <a class="app library" href="./library.html" aria-label="Open The Library">
+        <div class="app-top"><span>Explore</span><span>02</span></div><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 7.5c4.5-2 8.5-1 12 1.5v19c-3.5-2.5-7.5-3.5-12-1.5z"/><path d="M28 7.5c-4.5-2-8.5-1-12 1.5v19c3.5-2.5 7.5-3.5 12-1.5z"/></svg></div>
+        <h3>The Library</h3><p>Find reading, listening, vocabulary and grammar activities.</p><div class="launch"><span>Open Library</span><span class="go" aria-hidden="true">›</span></div>
+      </a>
+      <a class="app escape" href="./scape-room/game.html" aria-label="Open Escape Rooms">
+        <div class="app-top"><span>Solve</span><span>03</span></div><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V5h22v22z"/><path d="M19 27v-8h8"/><circle cx="13" cy="16" r="1"/></svg></div>
+        <h3>Escape Rooms</h3><p>Follow clues, make choices and solve English missions.</p><div class="launch"><span>Enter a mission</span><span class="go" aria-hidden="true">›</span></div>
+      </a>
+      <a class="app trivial" href="./trivial-zone.html" aria-label="Open Trivials">
+        <div class="app-top"><span>Play</span><span>04</span></div><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 6h22v15H15l-6 5v-5H5z"/><path d="M11 13h.01M16 13h.01M21 13h.01"/></svg></div>
+        <h3>Trivials</h3><p>Play quick quizzes and challenge your English knowledge.</p><div class="launch"><span>Open Trivials</span><span class="go" aria-hidden="true">›</span></div>
+      </a>
+      <div class="add-app" aria-label="More learning apps can be added here"><div class="add-icon" aria-hidden="true">＋</div><strong>More apps</strong><span>New learning spaces can go here</span></div>
+    </div>
   </section>
-  <div class="bottom">English Learning Console</div>
+  <footer class="footer">A home for all your English learning adventures</footer>
 </main>
 </body>
 </html>
