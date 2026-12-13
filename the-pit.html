@@ -1018,6 +1018,14 @@ body.hub-console-wallpaper{background:radial-gradient(ellipse at 9% 15%,rgba(255
 @media(max-width:700px){#view-stations .pit-arena{width:100%!important;padding:6px!important}.pit-sector-label{font-size:19px!important}.pit-sector-score{font-size:14px!important}}
 @media(max-width:430px){#view-stations .pit-arena{padding:2px!important}.pit-sector-code{font-size:14px!important}.pit-sector-label{font-size:17px!important}.pit-sector-score{font-size:12px!important}}
 </style>
+<style id="pit-hub-background-override">
+html body.hub-console-wallpaper{min-height:100vh!important;background-color:#15205b!important;background-image:radial-gradient(ellipse at 9% 15%,rgba(255,143,32,.92),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(230,49,74,.86),transparent 37%),radial-gradient(ellipse at 22% 96%,rgba(111,29,111,.86),transparent 34%),radial-gradient(ellipse at 84% 90%,rgba(17,107,208,.88),transparent 40%),linear-gradient(128deg,#e84d27 0%,#e84445 26%,#93245e 43%,#0b347f 50%,#1677d1 58%,#d63256 68%,#ef7427 84%,#5f245f 100%)!important;background-attachment:fixed!important;color:#fff!important}
+html body.hub-console-wallpaper .login-overlay{background:rgba(7,15,50,.46)!important;backdrop-filter:blur(16px)}
+html body.hub-console-wallpaper .login-box{background:rgba(12,30,74,.88)!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff!important;box-shadow:0 24px 64px rgba(8,16,49,.38)!important;backdrop-filter:blur(18px)}
+html body.hub-console-wallpaper .login-box p{color:rgba(255,255,255,.86)!important}
+html body.hub-console-wallpaper .login-box .subtitle{color:#d9ceff!important}
+html body.hub-console-wallpaper .login-input{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}
+</style>
 </head>
 <body class="hub-console-wallpaper">
 
@@ -1251,7 +1259,7 @@ body.hub-console-wallpaper{background:radial-gradient(ellipse at 9% 15%,rgba(255
 <!-- TOAST -->
 <div class="toast" id="toast" data-testid="toast"></div>
 
-<script src="./stations/pit-score.js"></script>
+<script src="https://raw.githubusercontent.com/LAULAUtonton/ESL/codex/the-pit-console-final/stations/pit-score.js"></script>
 <script>
 const ACHIEVEMENTS = [
   {id:'first_100',name:'First Steps',desc:'Score 100 points',icon:'&#9733;'},
