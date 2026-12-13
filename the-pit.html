@@ -1275,17 +1275,59 @@ const ACHIEVEMENTS = [
 
 function startGame() {
   const input = document.getElementById('nameInput');
-  const name = typeof PIT_SCORE !== 'undefined' ? PIT_SCORE.cleanName(input.value) : input.value.trim().slice(0, 40);
-  if (!name) { input.style.borderColor = '#ef4444'; input.focus(); return; }
-  if (typeof PIT_SCORE !== 'undefined') PIT_SCORE.setName(name);
-  document.getElementById('loginOverlay').style.display = 'none';
-  if (typeof PIT_SCORE !== 'undefined') {
-    loadStats();
-    if (!PIT_SCORE.isStorageAvailable()) showToast('Browser storage is blocked; progress may not survive page changes.');
-  } else {
-    const playerName = document.querySelector('#view-stations .pit-player-name');
-    if (playerName) playerName.textContent = name;
-    showToast('THE PIT is open; saved progress is unavailable in this preview.');
+  const overlay = document.getElementById('loginOverlay');
+  const name = input
+    ? (typeof PIT_SCORE !== 'undefined' ? PIT_SCORE.cleanName(input.value) : input.value.trim().slice(0, 40))
+    : '';
+
+  if (!name) {
+    if (input) {
+      input.style.borderColor = '#ef4444';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    }
+    showToast('Enter your player name to open THE PIT.');
+    return;
+  }
+
+  if (input) input.removeAttribute('aria-invalid');
+  const stationsView = document.getElementById('view-stations');
+  if (stationsView) stationsView.classList.add('active');
+  document.querySelectorAll('.view').forEach(view => {
+    if (view.id !== 'view-stations') view.classList.remove('active');
+  });
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  document.querySelector('[data-testid="tab-stations"]')?.classList.add('active');
+
+  const playerDisplay = document.getElementById('playerDisp');
+  const playerHero = document.getElementById('playerHeroName');
+  if (playerDisplay) playerDisplay.textContent = name;
+  if (playerHero) playerHero.textContent = name;
+  const container = document.querySelector('.container');
+  if (container) {
+    container.hidden = false;
+    container.style.display = '';
+  }
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.style.display = 'none';
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  try {
+    if (typeof PIT_SCORE !== 'undefined') {
+      PIT_SCORE.setName(name);
+      loadStats();
+      if (!PIT_SCORE.isStorageAvailable()) {
+        showToast('THE PIT is open. Progress may not be saved in this browser.');
+        return;
+      }
+    } else {
+      showToast('THE PIT is open. Choose a station to begin.');
+    }
+  } catch (error) {
+    console.error('THE PIT could not load saved progress:', error);
+    showToast('THE PIT is open, but saved progress could not load. Choose a station to begin.');
   }
 }
 
