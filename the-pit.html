@@ -1027,7 +1027,7 @@ html body.hub-console-wallpaper .login-input{background:rgba(255,255,255,.1)!imp
 </style>
 <link rel="stylesheet" href="./console-theme.css">
 </head>
-<body class="hub-console-wallpaper">
+<body class="hub-console-wallpaper pit-login-active">
 
 <div class="bg-glow"></div>
 <div class="bg-grid"></div>
@@ -1313,6 +1313,7 @@ function startGame() {
     overlay.style.display = 'none';
     overlay.setAttribute('aria-hidden', 'true');
   }
+  document.body.classList.remove('pit-login-active');
 
   try {
     if (typeof PIT_SCORE !== 'undefined') {
@@ -1532,6 +1533,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const player = PIT_SCORE.getPlayer();
   if (player && player.name) {
     document.getElementById('loginOverlay').style.display = 'none';
+    document.body.classList.remove('pit-login-active');
     loadStats();
   }
 });
@@ -1559,6 +1561,25 @@ window.addEventListener('DOMContentLoaded', () => {
   #view-stations .pit-arena{width:100%!important;padding:4px!important}
   #view-stations .pit-dashboard{grid-template-columns:minmax(0,1fr)!important}
   #view-stations .pit-hero-card,#view-stations .daily-circuit{grid-column:auto!important}
+}
+</style>
+
+<style id="pit-login-as-first-screen">
+/* Login is a separate first screen; reveal the hexagon only after entry. */
+html body.hub-console-wallpaper.pit-login-active{overflow:hidden!important}
+html body.hub-console-wallpaper.pit-login-active .container{display:none!important}
+html body.hub-console-wallpaper.pit-login-active .login-overlay{
+  position:fixed!important;inset:0!important;z-index:10000!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow-y:auto!important;overscroll-behavior:contain;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important;
+  background:radial-gradient(ellipse at 18% 18%,rgba(90,65,161,.58),transparent 42%),radial-gradient(ellipse at 82% 86%,rgba(20,103,170,.56),transparent 44%),linear-gradient(145deg,#101d47,#17265b 52%,#20275b)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+html body.hub-console-wallpaper.pit-login-active .login-box{width:min(480px,100%);margin:auto}
+@media(max-width:600px){
+  html body.hub-console-wallpaper.pit-login-active .login-overlay{padding:18px!important}
+  html body.hub-console-wallpaper.pit-login-active .login-box{padding:28px 22px!important}
 }
 </style>
 </body>
