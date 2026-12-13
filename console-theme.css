@@ -1,159 +1,40 @@
-/* Shared visual language for the four-zone English Learning Console. */
-:root {
-  color-scheme: light;
-  --console-bg: #DDEBFA;
-  --console-top: #CBDDF3;
-  --console-paper: #F9FCFF;
-  --console-ink: #193755;
-  --console-muted: #4E6B86;
-  --console-line: #AFC6DE;
-  --console-accent: var(--station-accent, var(--pit-accent, #5C83C5));
-}
-
-html {
-  min-width: 320px;
-  color-scheme: light;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: var(--console-ink);
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button,
-select,
-a,
-[role="button"] {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-select,
-input,
-textarea {
-  touch-action: manipulation;
-}
-
-:is(.login-box,.main-panel,.panel,.exercise-card,.mode-panel,.content-panel,.game-panel,.modal-content,.modal-box,.station-card,.lb-panel,.share-section,.topic-card,.vocab-console,.activity-picker-shell,.pit-hero-card,.pit-mini-card,.skills-overview) {
-  border-radius: 20px;
-}
-
-:is(.login-box,.main-panel,.panel,.exercise-card,.mode-panel,.content-panel,.game-panel,.modal-content,.modal-box,.station-card,.lb-panel,.share-section,.topic-card,.vocab-console,.activity-picker-shell,.pit-hero-card,.pit-mini-card,.skills-overview) {
-  border-color: var(--console-line);
-  box-shadow: 0 12px 28px rgba(62, 100, 140, .12);
-}
-
-:is(.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a) {
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  font-weight: 800;
-  border-radius: 12px;
-}
-
-:is(a,button,input,select,textarea,[role="button"]):focus-visible {
-  outline: 3px solid var(--console-accent);
-  outline-offset: 3px;
-}
-
-@media (max-width: 760px) {
-  :is(button,.btn,.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a) {
-    min-height: 44px;
-  }
-
-  :is(input,select,textarea) {
-    font-size: 16px;
-  }
-}
-
-/* Escape Room surface and Trivial wrappers use the same light console shell. */
-.scape-room-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-  background: linear-gradient(145deg, #DDEBFA, #F7FBFF 55%, #E6F4F3) !important;
-  color: var(--console-ink) !important;
-}
-.scape-room-page h1,
-.scape-room-page h2,
-.scape-room-page h3 { color: var(--console-ink); }
-.scape-room-page .card {
-  border: 2px solid var(--console-line);
-  border-radius: 20px;
-  background: var(--console-paper);
-  color: var(--console-ink);
-  box-shadow: 0 12px 28px rgba(62, 100, 140, .12);
-}
-.scape-room-page .small { color: var(--console-muted); }
-.scape-room-page .badge {
-  background: #E8F0FA;
-  color: var(--console-ink);
-  border: 1px solid var(--console-line);
-}
-.scape-room-page input[type="text"] {
-  min-height: 48px;
-  border: 2px solid var(--console-line);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--console-ink);
-}
-.scape-room-page button,
-.scape-room-page .back-btn {
-  min-height: 44px;
-  border: 2px solid #5D7DA4;
-  border-radius: 12px;
-  background: #5D7DA4;
-  color: #fff;
-  font: 800 14px/1.2 Inter, "Segoe UI", system-ui, sans-serif;
-}
-.scape-room-page .envelope-choice {
-  border-color: #9B8BD2;
-  border-radius: 16px;
-  background: #F1EDFF;
-  color: var(--console-ink);
-  box-shadow: 0 5px 16px rgba(87, 67, 151, .12);
-}
-.scape-room-page .envelope-choice:hover { background: #E5DFFF; }
-.trivial-frame-page {
-  color: var(--console-ink);
-  background: linear-gradient(145deg, #DDEBFA, #F7FBFF 55%, #E6F4F3) !important;
-}
-.trivial-frame-page .top {
-  padding-top: max(12px, env(safe-area-inset-top));
-  background: rgba(249, 252, 255, .96);
-  border-bottom: 1px solid var(--console-line);
-  color: var(--console-ink);
-  box-shadow: 0 8px 24px rgba(73, 108, 145, .10);
-}
-.trivial-frame-page .btn,
-.trivial-frame-page .fallback a {
-  border: 2px solid var(--console-line);
-  border-radius: 12px;
-  background: var(--console-paper);
-  color: var(--console-ink);
-  box-shadow: 0 5px 16px rgba(73, 108, 145, .10);
-}
-.trivial-frame-page .btn.back-zone { background: #806AC4; border-color: #806AC4; color: #fff; }
-.trivial-frame-page .btn.main { background: #3F9AB7; border-color: #3F9AB7; color: #fff; }
-
-@media (max-width: 600px) {
-  .scape-room-page .container { padding: 0; }
-  .scape-room-page .envelope-row { flex-direction: column; gap: 10px; }
-  .scape-room-page .envelope-choice { width: 100%; min-width: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+/* Shared iPad style and readable type for every Hub screen and subpanel. */
+:root{color-scheme:dark;--hub-ink:#fff;--hub-muted:rgba(255,255,255,.86);--hub-line:rgba(255,255,255,.38);--hub-glass:rgba(15,31,73,.68);--hub-glass-strong:rgba(12,27,67,.88);--hub-shadow:0 18px 42px rgba(8,16,49,.28);--hub-purple:#8e70e8;--hub-blue:#3189d4;--hub-green:#40b895;--hub-icon-size:112px}
+html{min-width:320px;color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#b9a7ff #132658}
+html body.hub-console-wallpaper{min-height:100vh;min-height:100dvh;margin:0;color:#fff!important;font-family:Inter,"Segoe UI",system-ui,sans-serif!important;font-size:18px!important;line-height:1.5;background-color:#15205b!important;background-image:radial-gradient(ellipse at 9% 15%,rgba(255,143,32,.92),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(230,49,74,.86),transparent 37%),radial-gradient(ellipse at 22% 96%,rgba(111,29,111,.86),transparent 34%),radial-gradient(ellipse at 84% 90%,rgba(17,107,208,.88),transparent 40%),linear-gradient(128deg,#e84d27 0%,#e84445 26%,#93245e 43%,#0b347f 50%,#1677d1 58%,#d63256 68%,#ef7427 84%,#5f245f 100%)!important;background-attachment:fixed!important;overflow-x:hidden}
+.hub-console-wallpaper :is(main,.shell,.wrap,.container,.main-container,.wrapper,.content,.page-shell){position:relative;z-index:1}
+.hub-console-wallpaper :is(h1,.title){font-size:clamp(34px,4.2vw,52px)!important;line-height:1.12!important;color:#fff!important}
+.hub-console-wallpaper :is(h2,.card-title,.pit-player-name,.pit-center-title){font-size:clamp(23px,2.7vw,34px)!important;line-height:1.2!important;color:#fff!important}
+.hub-console-wallpaper :is(h3,h4){font-size:clamp(19px,2vw,24px)!important;color:#fff!important}
+.hub-console-wallpaper :is(p,.copy,.description,.question,.prompt,.dialogue-title,.quiz-question){font-size:18px!important;line-height:1.5!important}
+.hub-console-wallpaper :is(.brand,.hub-brand,.logo,.app-label,.app-caption,.app-copy,.small,.sub,.subtitle,.desc,.description,.hint,.helper,.muted,.label,.enter,.copy,.eyebrow,.kicker,.footer,.meta,.ex-meta,.category-title,.card-pos,.card-category,.card-unit,.skill-score-sessions,.station-desc,.pit-player-sub,.pit-mini-label,.pit-mini-note,.daily-circuit-copy,.daily-circuit-meta,.section-title,.arena-label,.gp-label){font-size:15px!important;line-height:1.45!important;color:var(--hub-muted)!important}
+.hub-console-wallpaper :is(.app-label,.station-name,.skill-score-name,.activity-choice,.quiz-option,.key-btn,.draggable-word,.answer-slots,.score-label,.pit-sector-label){font-size:18px!important;font-weight:850!important}
+.hub-console-wallpaper :is(.app,.panel,.main-panel,.exercise-card,.mode-panel,.content-panel,.game-panel,.modal-content,.modal-box,.station-card,.lb-panel,.share-section,.topic-card,.vocab-console,.activity-picker-shell,.pit-hero-card,.pit-mini-card,.skills-overview,.daily-circuit,.global-progress,.pit-arena,.quiz-container,.sorting-container,.memory-container,.sentence-container,.hangman-container,.category-box,.activity-choice,.activity-mode-banner,.desc-card,.dialogue-area,.chat-area,.checklist,.area,.score-banner,.login-box,.card:not(.card-face):not(.card-front):not(.card-back):not(.memory-card):not(.memory-face)){border:1px solid var(--hub-line)!important;border-radius:22px!important;background:var(--hub-glass)!important;color:#fff!important;box-shadow:var(--hub-shadow),inset 0 1px 0 rgba(255,255,255,.12)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hub-console-wallpaper :is(.app,.station-card,.activity-choice,.topic-card){transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.hub-console-wallpaper :is(.app,.station-card,.activity-choice,.topic-card):hover,.hub-console-wallpaper :is(.app,.station-card,.activity-choice,.topic-card):focus-within{transform:translateY(-3px);border-color:rgba(255,255,255,.85)!important;box-shadow:0 0 0 2px rgba(255,255,255,.78),0 20px 44px rgba(8,16,49,.32)!important}
+.hub-console-wallpaper :is(button,.btn,.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a,.quiz-next-btn,.daily-circuit-action,.sound-btn,.hint-btn,.quiz-option,.key-btn){min-height:48px;padding-top:10px;padding-bottom:10px;border:1px solid rgba(255,255,255,.42)!important;border-radius:15px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font:800 16px/1.25 Inter,"Segoe UI",system-ui,sans-serif!important;box-shadow:0 6px 18px rgba(7,17,50,.18);transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.hub-console-wallpaper :is(.start-btn,.play-btn,.btn-primary,.btn-success,.modal-btn,.quiz-next-btn,.daily-circuit-action,.tab.active,.mode-tab.active,.lb-btn.accent){background:linear-gradient(135deg,#8e70e8,#3c8dd6)!important;border-color:rgba(255,255,255,.56)!important;color:#fff!important}
+.hub-console-wallpaper :is(button,.btn,.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a,.quiz-next-btn,.daily-circuit-action,.sound-btn,.hint-btn,.quiz-option,.key-btn):hover{background-color:rgba(255,255,255,.23)!important;border-color:rgba(255,255,255,.86)!important;transform:translateY(-1px)}
+.hub-console-wallpaper :is(input,select,textarea,.dict-input,.sentence-input,.karaoke-input){min-height:48px;border:1px solid rgba(255,255,255,.44)!important;border-radius:14px!important;background:rgba(7,19,57,.76)!important;color:#fff!important;font:18px/1.4 Inter,"Segoe UI",system-ui,sans-serif!important}
+.hub-console-wallpaper :is(input,textarea,.dict-input,.sentence-input,.karaoke-input)::placeholder{color:rgba(255,255,255,.62)!important}
+.hub-console-wallpaper select option{background:#13245b;color:#fff}
+.hub-console-wallpaper :is(.tabs,.mode-tabs,.nav,.top,.header,.hub-nav,.controls,.hud,.activity-picker-head,.dialogue-header,.feedback-bar,.checklist-title){border-color:var(--hub-line)!important;background:rgba(12,27,67,.52)!important;color:#fff!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hub-console-wallpaper :is(.badge,.pill,.tag,.status,.activity-code){border-color:rgba(255,255,255,.42)!important;background:rgba(255,255,255,.15)!important;color:#fff!important;font-size:15px!important}
+.hub-console-wallpaper :is(table,th,td){border-color:rgba(255,255,255,.24)!important;color:#fff!important;font-size:16px!important}
+.hub-console-wallpaper :is(.gp-bar,.progress,.progress-bar,.quiz-progress-bar,.bar){background:rgba(255,255,255,.18)!important}
+.hub-console-wallpaper :is(.gp-fill,.progress-fill,.quiz-progress-fill,.barFill){background:linear-gradient(90deg,#c59bff,#55b7ef,#43d4a0,#ffd36c)!important}
+.hub-console-wallpaper :is(.login-overlay,.modal,.overlay){background:rgba(7,15,50,.65)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hub-console-wallpaper .login-box{background:var(--hub-glass-strong)!important}
+.hub-console-wallpaper iframe{border:1px solid rgba(255,255,255,.34)!important;border-radius:20px;box-shadow:var(--hub-shadow);background:rgba(10,24,61,.5)}
+.hub-console-wallpaper .hub-app-icon{width:var(--hub-icon-size)!important;height:var(--hub-icon-size)!important;flex:0 0 var(--hub-icon-size);border-radius:29px!important;box-shadow:0 12px 30px rgba(8,16,49,.35),inset 0 1px 0 rgba(255,255,255,.42)!important}
+.hub-console-wallpaper .hub-app-icon svg{width:48%!important;height:48%!important;stroke-width:2.25!important}
+.hub-console-wallpaper .pit-app-icon-glyph{font-size:26px!important;font-weight:900!important}
+.hub-console-wallpaper .pit-sector-label{font-size:20px!important}
+.hub-console-wallpaper .pit-sector-code{font-size:16px!important}
+.hub-console-wallpaper .pit-sector-score{font-size:15px!important}
+.hub-console-wallpaper :is(.dock,.dock-timer,.timer-controls select,.timer-controls button){border-color:rgba(255,255,255,.42)!important;background:rgba(12,27,67,.56)!important;color:#fff!important;backdrop-filter:blur(14px)}
+.hub-console-wallpaper :is(a,button,input,select,textarea,[role="button"]):focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+@media(max-width:900px){:root{--hub-icon-size:100px}}
+@media(max-width:700px){:root{--hub-icon-size:88px}.hub-console-wallpaper{font-size:17px!important}.hub-console-wallpaper :is(p,.copy,.description,.question,.prompt,.dialogue-title,.quiz-question){font-size:17px!important}}
+@media(max-width:430px){:root{--hub-icon-size:78px}.hub-console-wallpaper :is(.small,.sub,.subtitle,.desc,.hint,.helper,.muted,.label,.footer,.meta,.ex-meta){font-size:14px!important}.hub-console-wallpaper :is(button,.btn,.back-btn,.start-btn,.play-btn,.btn-primary,.btn-success,.exit-btn,.modal-btn,.action-btn,.mode-tab,.tab,.vocab-back,.back,.nav a,.quiz-next-btn,.daily-circuit-action){font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){.hub-console-wallpaper *, .hub-console-wallpaper *::before,.hub-console-wallpaper *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
