@@ -57,6 +57,7 @@ h1{margin:12px 0 10px;font:900 clamp(40px,7vw,72px)/1 Orbitron,sans-serif}
 @media(max-width:620px){.top{align-items:flex-start;flex-direction:column;gap:10px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:220px;padding:16px}.card h2{margin-top:16px;font-size:20px}.card p{font-size:13px}.enter{font-size:10px;letter-spacing:.04em}}
 @media(max-width:360px){.games{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="./launcher-icons.css"><style>.card{min-height:290px!important}.card .hub-app-icon{margin:0 0 14px}.card h2{margin:4px 0 8px!important}@media(max-width:620px){.card{min-height:270px!important}}</style>
 </head>
 <body>
 <main class="wrap">
@@ -70,13 +71,13 @@ h1{margin:12px 0 10px;font:900 clamp(40px,7vw,72px)/1 Orbitron,sans-serif}
     <p>Choose a game and continue directly to the live activity.</p>
   </header>
   <section class="games" aria-label="Trivial Zone games">
-    <a class="card idioms" href="./trivial-idioms.html">
+    <a class="card idioms" href="./trivial-idioms.html"><span class="hub-app-icon hub-app-icon--violet" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 6h22v15H15l-6 5v-5H5z"/><path d="M11 13h.01M16 13h.01M21 13h.01"/></svg></span>
       <div class="label">GAME 01</div>
       <h2>IDIOMS GAME</h2>
       <p>Practise English idioms through an interactive game experience.</p>
       <div class="enter"><span>OPEN IDIOMS GAME</span><span class="arrow">→</span></div>
     </a>
-    <a class="card language" href="./trivial-languages.html">
+    <a class="card language" href="./trivial-languages.html"><span class="hub-app-icon hub-app-icon--blue" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4a18 18 0 0 1 0 24M16 4a18 18 0 0 0 0 24"/></svg></span>
       <div class="label">GAME 02</div>
       <h2>EUROPEAN DAY OF LANGUAGES</h2>
       <p>Enter the European Day of Languages trivia experience and play the live Netlify version.</p>
