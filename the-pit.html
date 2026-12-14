@@ -1352,8 +1352,13 @@ const links=[...document.querySelectorAll('.pit-sector-link')],map=links[0]?.own
 const restoreOrder=()=>{if(map)order.forEach(item=>map.insertBefore(item,center||null))};
 const reset=()=>{links.forEach(item=>item.classList.remove('is-active'));restoreOrder();title.textContent='THE PIT';subtitle.textContent='ENGLISH LANGUAGE ARENA';help.textContent='BACK TO HUB HOME'};
 links.forEach(link=>{
-const select=()=>{links.forEach(active=>active.classList.toggle('is-active',active===link));if(map)map.insertBefore(link,center||null);title.textContent=link.getAttribute('aria-label')||'Station';subtitle.textContent='STATION SELECTED';help.textContent='OPEN THE HIGHLIGHTED TILE'};
+const select=()=>{links.forEach(active=>active.classList.toggle('is-active',active===link));if(map)map.insertBefore(link,center||null);title.textContent=link.getAttribute('aria-label')||'Station';subtitle.textContent='STATION SELECTED';help.textContent='TAP TO OPEN THIS STATION'};
 link.addEventListener('pointerenter',select);link.addEventListener('focus',select);
+link.addEventListener('click',event=>{
+  event.preventDefault();
+  const destination=link.getAttribute('href');
+  if(destination)window.location.assign(new URL(destination,document.baseURI).href);
+});
 link.addEventListener('pointerleave',()=>{if(!link.matches(':focus'))reset()});link.addEventListener('blur',reset);
 });
 }
