@@ -1107,7 +1107,7 @@ html body.hub-console-wallpaper .login-input{background:rgba(255,255,255,.1)!imp
 <div class="arena-label">CHOOSE A STATION · TAP TO OPEN</div>
     <div class="pit-arena" data-testid="pit-nonagon">
       <svg class="pit-map" viewBox="50 60 700 700" role="img" aria-label="THE PIT station selector">
-        <a class="pit-sector-link" href="./stations/launch.html?station=vocabulary" aria-label="Vocabulary">
+        <a class="pit-sector-link" target="_top" href="./stations/launch.html?station=vocabulary" aria-label="Vocabulary">
           <polygon class="pit-sector" fill="#7c3aed" points="287.1,89.9 512.9,89.9 451.3,259 348.7,259"/><polygon class="pit-app-icon-bg" points="401,96 423,109 423,135 401,148 379,135 379,109"/><text class="pit-app-icon-glyph" x="401" y="123" fill="#7c3aed" font-size="27">Aa</text>
           <text class="pit-sector-code" x="400" y="160">01 · Aa</text>
           <text class="pit-sector-label" x="400" y="184">Vocabulary</text>
@@ -1162,7 +1162,7 @@ html body.hub-console-wallpaper .login-input{background:rgba(255,255,255,.1)!imp
           <text class="pit-sector-score" x="248.9" y="245">Score · <tspan id="sc-grammar">0</tspan></text>
         </a>
 
-        <a class="pit-center-link" href="./index.html" aria-label="Back to main console">
+        <a class="pit-center-link" target="_top" href="./index.html" aria-label="Back to main console">
           <polygon class="pit-center-ring" points="400,244 535,322 535,478 400,556 265,478 265,322"/>
           <polygon class="pit-center" points="400,266 516,333 516,467 400,534 284,467 284,333"/>
           <text class="pit-center-title" id="pitCenterTitle" x="400" y="382">THE PIT</text>
@@ -1354,11 +1354,7 @@ const reset=()=>{links.forEach(item=>item.classList.remove('is-active'));restore
 links.forEach(link=>{
 const select=()=>{links.forEach(active=>active.classList.toggle('is-active',active===link));if(map)map.insertBefore(link,center||null);title.textContent=link.getAttribute('aria-label')||'Station';subtitle.textContent='STATION SELECTED';help.textContent='TAP TO OPEN THIS STATION'};
 link.addEventListener('pointerenter',select);link.addEventListener('focus',select);
-link.addEventListener('click',event=>{
-  event.preventDefault();
-  const destination=link.getAttribute('href');
-  if(destination)window.location.assign(new URL(destination,document.baseURI).href);
-});
+
 link.addEventListener('pointerleave',()=>{if(!link.matches(':focus'))reset()});link.addEventListener('blur',reset);
 });
 }
